@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glow with Benita — Luxury Wigs, Hair Care & Glow Skincare</title>
+  <!-- Add Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oat: '#F5EFEA',
+            'oat-dark': '#EAE0D6',
+            alabaster: '#FAF8F6',
+            espresso: '#231C19',
+            'espresso-light': '#3B302B',
+            clay: '#9E6B55',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-alabaster text-espresso font-sans antialiased selection:bg-espresso selection:text-alabaster">
+
+  <!-- Announcement Bar -->
+  <div class="bg-espresso text-oat text-[11px] sm:text-xs tracking-[0.14em] uppercase py-2.5 px-4 text-center">
+    Complimentary Express Shipping on Orders Over $150 &nbsp;•&nbsp; 100% Virgin Human Hair &amp; Clean Botanicals
+  </div>
+
+  <!-- Navigation Header -->
+  <header id="site-header" class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-espresso/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#" class="font-serif text-xl sm:text-2xl lg:text-[26px] tracking-[0.12em] uppercase text-espresso font-medium">
+        GLOW WITH BENITA
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-8 lg:space-x-10 text-xs font-medium tracking-[0.14em] uppercase text-espresso/85">
+        <button data-nav-filter="all" class="nav-link hover:text-espresso transition-colors relative py-1">Shop All</button>
+        <button data-nav-filter="hair" class="nav-link hover:text-espresso transition-colors relative py-1">Hair Care</button>
+        <button data-nav-filter="skincare" class="nav-link hover:text-espresso transition-colors relative py-1">Skincare</button>
+        <button data-nav-filter="wigs" class="nav-link hover:text-espresso transition-colors relative py-1">Wigs</button>
+        <a href="#our-story" class="hover:text-espresso transition-colors py-1">Our Story</a>
+      </nav>
+
+      <!-- Utility Icons -->
+      <div class="flex items-center space-x-4 sm:space-x-5">
+        <!-- Search Toggle -->
+        <button id="search-toggle-btn" aria-label="Search products" class="p-1.5 text-espresso/85 hover:text-espresso transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button id="wishlist-open-btn" aria-label="Wishlist" class="relative p-1.5 text-espresso/85 hover:text-espresso transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7.5-4.8-9.3-9.2C1.2 7.7 3.7 4.5 7.2 4.5c2 0 3.7 1 4.8 2.6 1.1-1.6 2.8-2.6 4.8-2.6 3.5 0 6 3.2 4.5 6.8-1.8 4.4-9.3 9.2-9.3 9.2z"></path>
+          </svg>
+          <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 bg-clay text-white text-[10px] font-semibold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button id="cart-open-btn" aria-label="Shopping Bag" class="relative p-1.5 text-espresso/85 hover:text-espresso transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 10.2a1.5 1.5 0 001.47 1.2h8.66a1.5 1.5 0 001.46-1.16L20.5 7H6"></path>
+            <circle cx="9.5" cy="19.5" r="1.25" fill="currentColor"></circle>
+            <circle cx="17" cy="19.5" r="1.25" fill="currentColor"></circle>
+          </svg>
+          <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-espresso text-alabaster text-[10px] font-semibold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-1.5 text-espresso">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search Bar -->
+    <div id="search-bar-panel" class="hidden border-t border-espresso/10 bg-oat/70 px-5 sm:px-8 lg:px-12 py-3.5">
+      <div class="max-w-3xl mx-auto flex items-center gap-3">
+        <svg class="w-4 h-4 text-espresso/60 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search lace wigs, botanical hair oils, vitamin C serums..."
+          class="w-full bg-transparent text-sm text-espresso placeholder-espresso/50 focus:outline-none"
+        />
+        <button id="search-clear-btn" class="text-xs uppercase tracking-wider text-espresso/60 hover:text-espresso">Close</button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav-panel" class="hidden md:hidden border-t border-espresso/10 bg-alabaster px-6 py-5 space-y-3">
+      <button data-nav-filter="all" class="block w-full text-left text-xs font-medium tracking-[0.14em] uppercase py-2">Shop All</button>
+      <button data-nav-filter="hair" class="block w-full text-left text-xs font-medium tracking-[0.14em] uppercase py-2">Hair Care</button>
+      <button data-nav-filter="skincare" class="block w-full text-left text-xs font-medium tracking-[0.14em] uppercase py-2">Skincare</button>
+      <button data-nav-filter="wigs" class="block w-full text-left text-xs font-medium tracking-[0.14em] uppercase py-2">Wigs</button>
+      <a href="#our-story" class="block text-xs font-medium tracking-[0.14em] uppercase py-2">Our Story</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-oat border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
+
+      <!-- Left Editorial Typography Column -->
+      <div class="lg:col-span-6 px-6 sm:px-10 lg:pl-12 lg:pr-10 py-14 sm:py-20 lg:py-24 flex flex-col justify-center">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-clay font-semibold mb-4">
+          Glow with Benita • Botanical Beauty &amp; Couture Hair
+        </p>
+        <h1 class="font-serif text-4xl sm:text-5xl xl:text-[58px] leading-[1.06] tracking-[-0.01em] text-espresso uppercase font-normal">
+          Crowning Glory,<br />Radiant Skin.
+        </h1>
+        <p class="mt-5 text-sm sm:text-base text-espresso/80 leading-relaxed max-w-md font-normal">
+          Discover our curated collection of premium wigs, nourishing hair care, and glow-boosting skincare tailored for you.
+        </p>
+
+        <!-- Dual Pill CTAs -->
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <button
+            data-nav-filter="all"
+            class="px-7 py-3.5 rounded-full bg-espresso text-alabaster text-xs font-medium tracking-[0.14em] uppercase hover:bg-espresso-light transition-all shadow-sm"
+          >
+            Shop New Arrivals
+          </button>
+          <button
+            data-nav-filter="wigs"
+            class="px-7 py-3.5 rounded-full border border-espresso/40 text-espresso text-xs font-medium tracking-[0.14em] uppercase hover:border-espresso hover:bg-espresso/5 transition-all"
+          >
+            Explore Wigs
+          </button>
+        </div>
+
+        <!-- Trust Checkmarks -->
+        <div class="mt-8 pt-2 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs text-espresso/80">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-clay" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+            100% natural
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-clay" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+            cruelty-free
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-clay" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+            premium virgin hair
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Asymmetric Bento Photo Collage -->
+      <div class="lg:col-span-6 p-4 sm:p-6 lg:p-0 grid grid-cols-3 gap-3 sm:gap-3.5 min-h-[430px] sm:min-h-[520px]">
+        <!-- Column 1 -->
+        <div class="flex flex-col gap-3 sm:gap-3.5">
+          <div class="relative flex-[2] overflow-hidden rounded-sm lg:rounded-none bg-oat-dark group">
+            <img
+              src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=800&q=85"
+              alt="Model wearing voluminous chestnut curly lace wig"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="relative flex-1 overflow-hidden rounded-sm lg:rounded-none bg-oat-dark group">
+            <img
+              src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85"
+              alt="Amber glass botanical hair treatment jar and dropper"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="flex flex-col gap-3 sm:gap-3.5">
+          <div class="relative flex-[1.45] overflow-hidden rounded-sm lg:rounded-none bg-oat-dark group">
+            <img
+              src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=85"
+              alt="Radiant dewy skin with golden facial serum dropper"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="relative flex-1 overflow-hidden rounded-sm lg:rounded-none bg-oat-dark group">
+            <img
+              src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=85"
+              alt="Whipped botanical body and face cream jar"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="flex flex-col gap-3 sm:gap-3.5">
+          <div class="relative flex-1 overflow-hidden rounded-sm lg:rounded-none bg-oat-dark group">
+            <img
+              src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=700&q=85"
+              alt="Minimalist amber serum bottle on warm stone"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="relative flex-[1.75] overflow-hidden rounded-sm lg:rounded-none bg-oat-dark group">
+            <img
+              src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=85"
+              alt="Silky chestnut wave HD lace wig unit"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by Category Section -->
+  <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-12">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-normal">Shop by Category</h2>
+      </div>
+      <button data-nav-filter="all" class="hidden sm:inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-espresso/75 hover:text-espresso transition-colors">
+        View Full Collection
+        <span>&rarr;</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Card 1: Luxury Wigs -->
+      <button
+        data-category-card="wigs"
+        class="group relative h-56 sm:h-64 rounded-2xl overflow-hidden text-left bg-oat-dark focus:outline-none focus:ring-2 focus:ring-espresso"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=85"
+          alt="Luxury Wigs Collection"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-espresso/70 via-espresso/30 to-transparent"></div>
+        <div class="absolute inset-0 p-7 flex flex-col justify-between">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-oat/85">HD Swiss Lace</span>
+          <div>
+            <h3 class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] uppercase">Luxury Wigs</h3>
+            <p class="text-oat/90 text-xs mt-1 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+              Explore Units <span>&rarr;</span>
+            </p>
+          </div>
+        </div>
+      </button>
+
+      <!-- Card 2: Hair Essentials -->
+      <button
+        data-category-card="hair"
+        class="group relative h-56 sm:h-64 rounded-2xl overflow-hidden text-left bg-oat-dark focus:outline-none focus:ring-2 focus:ring-espresso"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=85"
+          alt="Hair Essentials Collection"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-espresso/70 via-espresso/30 to-transparent"></div>
+        <div class="absolute inset-0 p-7 flex flex-col justify-between">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-oat/85">Botanical Elixirs</span>
+          <div>
+            <h3 class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] uppercase">Hair Essentials</h3>
+            <p class="text-oat/90 text-xs mt-1 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+              Nourish &amp; Seal <span>&rarr;</span>
+            </p>
+          </div>
+        </div>
+      </button>
+
+      <!-- Card 3: Glow Skincare -->
+      <button
+        data-category-card="skincare"
+        class="group relative h-56 sm:h-64 rounded-2xl overflow-hidden text-left bg-oat-dark focus:outline-none focus:ring-2 focus:ring-espresso"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=900&q=85"
+          alt="Glow Skincare Collection"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-espresso/70 via-espresso/30 to-transparent"></div>
+        <div class="absolute inset-0 p-7 flex flex-col justify-between">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-oat/85">Barrier &amp; Radiance</span>
+          <div>
+            <h3 class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] uppercase">Glow Skincare</h3>
+            <p class="text-oat/90 text-xs mt-1 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+              Shop Serums &amp; Creams <span>&rarr;</span>
+            </p>
+          </div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Curated Catalog Section -->
+  <section id="catalog-section" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-espresso/10">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-clay font-semibold">The Edit</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-normal mt-1">Curated Bestsellers</h2>
+      </div>
+
+      <!-- Filter Pills & Sort -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button data-filter="all" class="filter-pill active px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium border border-espresso bg-espresso text-alabaster transition-all">
+          All
+        </button>
+        <button data-filter="wigs" class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium border border-espresso/25 text-espresso hover:border-espresso transition-all">
+          Luxury Wigs
+        </button>
+        <button data-filter="hair" class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium border border-espresso/25 text-espresso hover:border-espresso transition-all">
+          Hair Care
+        </button>
+        <button data-filter="skincare" class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium border border-espresso/25 text-espresso hover:border-espresso transition-all">
+          Glow Skincare
+        </button>
+
+        <select id="sort-select" aria-label="Sort products" class="ml-auto sm:ml-2 bg-transparent border border-espresso/25 rounded-full px-4 py-2 text-xs text-espresso focus:outline-none focus:border-espresso">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Active Search Notice -->
+    <div id="active-search-banner" class="hidden mt-6 px-4 py-3 rounded-xl bg-oat flex items-center justify-between text-xs text-espresso">
+      <span>Showing results for "<strong id="active-search-term"></strong>"</span>
+      <button id="reset-filters-btn" class="underline font-medium hover:text-clay">Reset all filters</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+      <!-- Dynamically populated via app.js -->
+    </div>
+  </section>
+
+  <!-- Brand Story & Craftsmanship Section -->
+  <section id="our-story" class="bg-oat border-y border-espresso/10 py-16 sm:py-24 mt-8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+        <img
+          src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=800&q=85"
+          alt="Cold-pressed botanical extracts and serums"
+          class="w-full h-72 sm:h-96 object-cover rounded-2xl"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85"
+          alt="Natural radiance and textured hair care"
+          class="w-full h-72 sm:h-96 object-cover rounded-2xl mt-6 sm:mt-10"
+        />
+      </div>
+
+      <div class="lg:col-span-6 space-y-5">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-clay font-semibold">The Glow with Benita Philosophy</span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-espresso font-normal leading-tight">
+          Rooted in Ritual.<br />Crafted for Longevity.
+        </h2>
+        <p class="text-sm sm:text-base text-espresso/80 leading-relaxed">
+          We believe crown care and skin health belong in the same unhurried ritual. Every Glow with Benita wig is hand-knotted using ethically sourced, single-donor virgin hair with undetectable HD Swiss lace that melts effortlessly into every complexion.
+        </p>
+        <p class="text-sm sm:text-base text-espresso/80 leading-relaxed">
+          Alongside our couture hair units, our cold-pressed scalp elixirs and barrier-first skincare formulations harness raw botanicals—baobab, rosehip, niacinamide, and sea buckthorn—free from sulfates, silicones, or synthetic fillers.
+        </p>
+
+        <div class="pt-4 grid grid-cols-3 gap-4 border-t border-espresso/15">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl text-espresso">100%</p>
+            <p class="text-xs text-espresso/70 mt-0.5">Unprocessed Virgin Hair</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl text-espresso">HD Lace</p>
+            <p class="text-xs text-espresso/70 mt-0.5">Pre-Plucked Hairlines</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl text-espresso">Clean</p>
+            <p class="text-xs text-espresso/70 mt-0.5">Dermatologist Tested</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <!-- Footer -->
+  <footer class="bg-alabaster text-espresso pt-14 sm:pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Rounded Dark Newsletter Banner ("INNER CIRCLE") -->
+      <div class="bg-espresso text-oat rounded-3xl px-7 py-10 sm:px-12 sm:py-14 lg:px-16 lg:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-lg space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-oat/75 font-medium">
+            INNER CIRCLE
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] text-white leading-[1.12] font-normal">
+            Enjoy 15% Off Your First Crown &amp; Glow Ritual.
+          </h2>
+          <p class="text-xs sm:text-sm text-oat/75 leading-relaxed pt-1">
+            Receive private access to limited wig drops, seasonal skincare formulations, and styling masterclasses.
+          </p>
+        </div>
+
+        <div class="w-full lg:w-auto lg:min-w-[420px]">
+          <form id="newsletter-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <input
+              type="email"
+              required
+              placeholder="Enter your email address"
+              class="flex-1 px-6 py-3.5 rounded-full bg-white/[0.08] border border-oat/25 text-xs sm:text-sm text-white placeholder-oat/55 focus:outline-none focus:border-oat transition-colors"
+            />
+            <button
+              type="submit"
+              class="px-7 py-3.5 rounded-full bg-oat text-espresso text-xs font-semibold uppercase tracking-[0.14em] hover:bg-white transition-colors shrink-0"
+            >
+              JOIN NOW
+            </button>
+          </form>
+          <p id="newsletter-msg" class="hidden text-xs text-oat mt-3 pl-2">
+            Welcome to Glow with Benita. Use code <strong>GLOW15</strong> at checkout.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Column Editorial Footer Links -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pt-16 pb-14 border-b border-espresso/15">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4 pr-4">
+          <p class="font-serif text-xl sm:text-2xl tracking-[0.08em] uppercase text-espresso font-medium">
+            GLOW WITH BENITA
+          </p>
+          <p class="text-xs sm:text-sm text-espresso/75 leading-relaxed max-w-xs">
+            Crowning glory, radiant skin. Modern luxury wigs, botanical hair care, and glow-enhancing skincare crafted for everyday elegance.
+          </p>
+        </div>
+
+        <!-- Collections Column -->
+        <div class="lg:col-span-3 space-y-3 text-xs sm:text-sm text-espresso/80">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-espresso font-semibold mb-4">
+            COLLECTIONS
+          </p>
+          <button data-nav-filter="wigs" class="block hover:text-clay transition-colors text-left">
+            Luxury HD Lace Wigs
+          </button>
+          <button data-nav-filter="hair" class="block hover:text-clay transition-colors text-left">
+            Botanical Hair Care
+          </button>
+          <button data-nav-filter="skincare" class="block hover:text-clay transition-colors text-left">
+            Glow Skincare
+          </button>
+          <button data-nav-filter="all" class="block hover:text-clay transition-colors text-left">
+            Bestsellers
+          </button>
+        </div>
+
+        <!-- Client Care Column -->
+        <div class="lg:col-span-3 space-y-3 text-xs sm:text-sm text-espresso/80">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-espresso font-semibold mb-4">
+            CLIENT CARE
+          </p>
+          <a href="#our-story" class="block hover:text-clay transition-colors">
+            Wig Cap Size &amp; Lace Guide
+          </a>
+          <a href="#our-story" class="block hover:text-clay transition-colors">
+            Shipping &amp; Returns
+          </a>
+          <a href="#our-story" class="block hover:text-clay transition-colors">
+            Ingredient Transparency
+          </a>
+          <a href="#our-story" class="block hover:text-clay transition-colors">
+            Book a Virtual Consultation
+          </a>
+        </div>
+
+        <!-- Atelier & Contact Column -->
+        <div class="lg:col-span-2 space-y-3 text-xs sm:text-sm text-espresso/80">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-espresso font-semibold mb-4">
+            ATELIER &amp; CONTACT
+          </p>
+          <p class="leading-relaxed">Victoria Island, Lagos &amp; Worldwide Shipping</p>
+          <p>
+            <a href="mailto:hello@glowwithbenita.com" class="hover:text-clay transition-colors">
+              hello@glowwithbenita.com
+            </a>
+          </p>
+          <p>Mon–Sat: 10am – 7pm</p>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-espresso/65 gap-4">
+        <p>&copy; 2026 Glow with Benita. All rights reserved.</p>
+        <div class="flex items-center gap-7">
+          <a href="#" class="hover:text-espresso transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-espresso transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-espresso transition-colors">Accessibility</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-xs">
+    <div class="bg-alabaster rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 relative animate-fadeIn">
+      <button id="quickview-close" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-alabaster/90 text-espresso flex items-center justify-center hover:bg-espresso hover:text-white transition-colors">
+        &times;
+      </button>
+      <div class="bg-oat-dark h-72 md:h-full">
+        <img id="qv-image" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+        <div>
+          <span id="qv-category" class="text-[10px] uppercase tracking-[0.2em] text-clay font-semibold"></span>
+          <h3 id="qv-title" class="font-serif text-2xl sm:text-3xl text-espresso mt-1"></h3>
+          <p id="qv-price" class="text-base font-medium text-espresso mt-2"></p>
+          <p id="qv-desc" class="text-xs sm:text-sm text-espresso/80 leading-relaxed mt-4"></p>
+
+          <!-- Variant Selector -->
+          <div class="mt-5">
+            <label class="block text-[11px] uppercase tracking-[0.14em] text-espresso/70 mb-2">Select Option</label>
+            <div id="qv-variants" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Key Notes -->
+          <ul id="qv-highlights" class="mt-5 space-y-1.5 text-xs text-espresso/80 border-t border-espresso/10 pt-4"></ul>
+        </div>
+
+        <button id="qv-add-btn" class="w-full py-3.5 rounded-full bg-espresso text-alabaster text-xs uppercase tracking-[0.14em] font-medium hover:bg-espresso-light transition-colors">
+          Add to Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-espresso/50 backdrop-blur-xs">
+    <div id="cart-drawer" class="ml-auto w-full max-w-md bg-alabaster h-full shadow-2xl flex flex-col justify-between">
+      <!-- Drawer Header -->
+      <div class="p-6 border-b border-espresso/10">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-2xl text-espresso">Your Bag (<span id="drawer-count">0</span>)</h3>
+          <button id="cart-close-btn" class="text-2xl text-espresso/70 hover:text-espresso leading-none">&times;</button>
+        </div>
+
+        <!-- Free Shipping Progress Bar -->
+        <div class="mt-4">
+          <p id="shipping-status-text" class="text-xs text-espresso/80 mb-1.5">Add $150 more for complimentary express shipping.</p>
+          <div class="w-full h-1.5 bg-oat-dark rounded-full overflow-hidden">
+            <div id="shipping-progress-bar" class="h-full bg-clay transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bag Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-5">
+        <!-- Populated via app.js -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="cart-footer" class="p-6 border-t border-espresso/10 bg-oat/60 space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-espresso/80">Subtotal</span>
+          <span id="cart-subtotal" class="font-semibold text-base text-espresso">$0.00</span>
+        </div>
+        <p class="text-[11px] text-espresso/65">Taxes and discount codes calculated at checkout.</p>
+        <button id="checkout-btn" class="w-full py-3.5 rounded-full bg-espresso text-alabaster text-xs uppercase tracking-[0.16em] font-medium hover:bg-espresso-light transition-colors">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <div id="wishlist-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-espresso/50 backdrop-blur-xs">
+    <div class="ml-auto w-full max-w-md bg-alabaster h-full shadow-2xl flex flex-col justify-between">
+      <div class="p-6 border-b border-espresso/10 flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-espresso">Saved Favorites</h3>
+        <button id="wishlist-close-btn" class="text-2xl text-espresso/70 hover:text-espresso leading-none">&times;</button>
+      </div>
+      <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Confirmation Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-xs">
+    <div class="bg-alabaster rounded-2xl max-w-md w-full p-8 text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-oat mx-auto flex items-center justify-center text-clay text-xl">&#10003;</div>
+      <h3 class="font-serif text-3xl text-espresso">Order Reserved</h3>
+      <p class="text-xs sm:text-sm text-espresso/80 leading-relaxed">
+        Thank you for shopping with <strong>Glow with Benita</strong>. Your luxury hair and skincare selection is prepared for dispatch.
+      </p>
+      <button id="checkout-done-btn" class="mt-2 px-8 py-3 rounded-full bg-espresso text-alabaster text-xs uppercase tracking-[0.14em]">
+        Continue Exploring
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 bg-espresso text-alabaster text-xs tracking-wide px-5 py-3 rounded-full shadow-lg">
+    Added to your bag
+  </div>
+
+  <!-- Main ES6 Module Entry -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
